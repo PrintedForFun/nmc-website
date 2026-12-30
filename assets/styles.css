@@ -1,0 +1,420 @@
+/* NMC – NeoMod Classic. No external requests: fonts and images are served from this site. */
+
+@font-face {
+  font-family: "Marcellus";
+  src: url("fonts/marcellus.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --night: #010204;
+  --ink: #f1f4f6;
+  --mist: #a9bac5;
+  --line: #2a3a45;
+  --font: "Marcellus", "Optima", "Palatino Linotype", serif;
+
+  /* One hundredth of the largest 16:9 frame that fits the window, so the type
+     keeps its proportion to the car on every landscape screen. */
+  --u: min(1vw, 1.778svh);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+  background: var(--night);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ---------- Teaser ---------- */
+
+.teaser {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.scene {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: min(112vw, 177.8svh);
+  max-width: none;
+  height: auto;
+  transform: translate(-50%, -50%);
+  /* Dissolves the picture into the page wherever the window is larger than it */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent),
+    linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  mask-composite: intersect;
+}
+
+.teaser main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--u) * 2.1) 20px 0;
+  text-align: center;
+}
+
+/* Letter-spacing also adds a gap after the last letter; the indent balances it. */
+.brand,
+.brand small,
+h1,
+.model,
+.register {
+  letter-spacing: var(--track);
+  text-indent: var(--track);
+}
+
+.brand {
+  --track: 0.72em;
+  display: block;
+  margin: 0;
+  font-size: max(1.375rem, calc(var(--u) * 2.4));
+  line-height: 1.2;
+}
+
+.brand small {
+  --track: 0.36em;
+  display: block;
+  margin-top: 0.35em;
+  font-size: max(0.75rem, calc(var(--u) * 1.08));
+}
+
+.teaser h1 {
+  --track: 0.255em;
+  margin: calc(var(--u) * 4.2) 0 0;
+  font-size: calc(var(--u) * 2.95);
+  font-weight: 400;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.offer {
+  margin-top: auto;
+  padding-top: 24px;
+}
+
+.model {
+  --track: 0.42em;
+  margin: 0 0 calc(var(--u) * 1.3);
+  font-size: max(1.25rem, calc(var(--u) * 2.1));
+  line-height: 1.2;
+}
+
+/* The 3 in Marcellus hangs below the baseline; fit it to the height of the capitals */
+.model span {
+  position: relative;
+  top: -0.152em;
+  font-size: 0.825em;
+}
+
+.register {
+  --track: 0.22em;
+  display: inline-block;
+  padding: max(12px, calc(var(--u) * 1)) max(28px, calc(var(--u) * 3.2));
+  border: 1px solid #c9d3d9;
+  font-size: max(0.875rem, calc(var(--u) * 1.15));
+  line-height: 1.4;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.register:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--night);
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 28px;
+  padding: calc(var(--u) * 1.4) clamp(20px, 3vw, 48px) 12px;
+  color: var(--mist);
+  font-size: 0.9375rem;
+}
+
+.ai-note {
+  margin-right: auto;
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 28px;
+}
+
+.footer a,
+.footer span {
+  padding: 6px 0;
+}
+
+.footer a {
+  text-decoration: none;
+}
+
+.footer a:hover,
+.footer a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* ---------- Upright and squarer windows ---------- */
+
+@media (max-aspect-ratio: 1/1) {
+  /* The frame has room around the car; crop into it so the car fills a phone */
+  .scene {
+    width: 126vw;
+  }
+
+  .teaser main {
+    padding-top: clamp(28px, 6svh, 72px);
+  }
+
+  .brand {
+    font-size: clamp(1.625rem, 5vw, 2.5rem);
+  }
+
+  .brand small {
+    font-size: clamp(0.8125rem, 2.2vw, 1.125rem);
+  }
+
+  .teaser h1 {
+    --track: 0.14em;
+    margin-top: clamp(32px, 8svh, 104px);
+    font-size: clamp(1.375rem, 6.9vw, 3.5rem);
+  }
+
+  .teaser h1 span {
+    display: block;
+  }
+
+  .model {
+    margin-bottom: 20px;
+    font-size: clamp(1.5rem, 4.4vw, 2.25rem);
+  }
+
+  .register {
+    --track: 0.18em;
+    padding: 15px 26px;
+    font-size: clamp(0.9375rem, 2.2vw, 1.125rem);
+  }
+
+  .footer {
+    justify-content: center;
+    padding-top: clamp(28px, 6svh, 64px);
+  }
+
+  .footer nav {
+    justify-content: center;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .ai-note {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .register {
+    --track: 0.12em;
+    padding-inline: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .footer nav a:first-child {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (max-aspect-ratio: 1/1) and (max-height: 720px) {
+  .scene {
+    top: 43%;
+  }
+
+  .teaser main {
+    padding-top: 20px;
+  }
+
+  .teaser h1 {
+    margin-top: 20px;
+  }
+
+  .model {
+    margin-bottom: 14px;
+  }
+
+  .footer {
+    padding-top: 12px;
+  }
+}
+
+/* Phones held sideways: name and button share one line below the car */
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {
+  .scene {
+    top: 47%;
+  }
+
+  .teaser main {
+    padding-top: 8px;
+  }
+
+  .teaser h1 {
+    margin-top: calc(var(--u) * 1.5);
+  }
+
+  .offer {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .model {
+    margin: 0;
+  }
+
+  .register {
+    padding-block: 9px;
+  }
+
+  .footer {
+    gap: 0 14px;
+    padding: 4px 16px;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .footer nav {
+    gap: 0 14px;
+  }
+
+  .footer a,
+  .footer span {
+    padding: 4px 0;
+  }
+}
+
+/* ---------- The lights come up once ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene {
+    animation: lights 2.6s cubic-bezier(0.3, 0, 0.2, 1) both;
+  }
+
+  @keyframes lights {
+    from {
+      opacity: 0;
+      filter: brightness(0.3);
+    }
+  }
+}
+
+/* ---------- Legal pages ---------- */
+
+.topbar {
+  padding: 28px 20px 0;
+  text-align: center;
+}
+
+.topbar a {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.topbar .brand {
+  font-size: 1.625rem;
+}
+
+.topbar .brand small {
+  font-size: 0.8125rem;
+}
+
+.legal {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 72px 20px 64px;
+}
+
+.legal h1,
+.legal h2 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.legal h1 {
+  margin: 0 0 40px;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.legal h2 {
+  margin: 40px 0 8px;
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+
+.legal p,
+.legal address,
+.legal ul {
+  margin: 0 0 14px;
+  color: #cdd7dd;
+  font-style: normal;
+  overflow-wrap: break-word;
+}
+
+.legal ul {
+  padding-left: 1.2em;
+}
+
+.legal .meta {
+  margin-top: 48px;
+  color: var(--mist);
+}
