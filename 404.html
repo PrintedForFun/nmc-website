@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found — NeoMod Classic</title>
+    <meta name="theme-color" content="#010204" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon-180.png" />
+    <link rel="preload" href="/assets/fonts/marcellus.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/" aria-label="NeoMod Classic, back to the start page"><span class="brand">NMC <small>NEOMOD CLASSIC</small></span></a>
+    </header>
+
+    <main class="legal">
+      <h1>Page not found</h1>
+      <p>There is nothing at this address. <a href="/">Go to the start page</a></p>
+    </main>
+
+    <footer class="footer">
+      <span>© <span id="year">2026</span> NeoMod Classic</span>
+      <nav aria-label="Contact and legal">
+        <a href="mailto:contact@neomod-classic.com">contact@neomod-classic.com</a>
+        <a href="/impressum.html">Legal Notice</a>
+        <a href="/privacy.html">Privacy Policy</a>
+      </nav>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
