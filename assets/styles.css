@@ -101,7 +101,7 @@ h1,
   --track: 0.36em;
   display: block;
   margin: 0;
-  font-size: max(0.875rem, calc(var(--u) * 1.5));
+  font-size: max(0.8125rem, calc(var(--u) * 1.28));
   line-height: 1.2;
 }
 
@@ -187,7 +187,7 @@ h1,
   }
 
   .brand {
-    font-size: clamp(1.0625rem, 3.2vw, 1.75rem);
+    font-size: clamp(0.9375rem, 2.7vw, 1.4375rem);
   }
 
   .teaser h1 {
